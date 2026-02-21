@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdul Wadood — UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy2: #152236;
+    --blue: #1a3a5c;
+    --accent: #2563eb;
+    --accent-light: #3b82f6;
+    --gold: #f59e0b;
+    --white: #ffffff;
+    --off: #f8fafc;
+    --gray: #94a3b8;
+    --gray2: #64748b;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --light-text: #475569;
+    --card-bg: #ffffff;
+    --section-bg: #f1f5f9;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--off);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: var(--navy);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 4rem; height: 68px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 0.8rem; }
+  .nav-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .nav-name { font-size: 1rem; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+  .nav-role { font-size: 0.65rem; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 1px; }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.04em; padding: 0.45rem 0.9rem;
+    border-radius: 6px; transition: all 0.2s;
+  }
+  .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+  .nav-cta {
+    background: var(--accent); color: #fff !important;
+    border-radius: 6px; padding: 0.45rem 1.1rem !important;
+  }
+  .nav-cta:hover { background: var(--accent-light) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--navy);
+    padding: 8rem 4rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(37,99,235,0.07) 100%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -1px; left: 0; right: 0; height: 60px;
+    background: var(--off);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(37,99,235,0.18); border: 1px solid rgba(37,99,235,0.3);
+    color: #93c5fd; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; color: #34d399; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700; color: #fff;
+    line-height: 1.1; margin-bottom: 0.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-title span { color: var(--accent-light); }
+  .hero-subtitle {
+    font-size: 1.05rem; color: var(--gray);
+    font-weight: 500; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.3s forwards;
+  }
+  .hero-desc {
+    font-size: 0.88rem; line-height: 1.85;
+    color: rgba(255,255,255,0.5); max-width: 560px;
+    margin-bottom: 2.2rem;
+    opacity: 0; animation: fadeUp 0.6s 0.4s forwards;
+  }
+  .hero-contacts {
+    display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.5s forwards;
+  }
+  .hero-contact {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.78rem; color: rgba(255,255,255,0.55);
+  }
+  .hero-contact a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .hero-contact a:hover { color: #93c5fd; }
+  .contact-icon {
+    width: 28px; height: 28px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem;
+    opacity: 0; animation: fadeUp 0.6s 0.6s forwards;
+  }
+  .btn-blue {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent); color: #fff;
+    padding: 0.8rem 1.8rem; border-radius: 8px;
+    font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+  }
+  .btn-blue:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,0.45); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.08); color: #fff;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.8rem 1.8rem; border-radius: 8px;
+    font-size: 0.82rem; font-weight: 500;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.13); transform: translateY(-2px); }
+
+  /* Hero stats panel */
+  .hero-stats-panel {
+    display: grid; grid-template-rows: repeat(3, 1fr); gap: 1rem;
+    opacity: 0; animation: fadeIn 0.8s 0.8s forwards;
+  }
+  .hero-stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 1.4rem 1.8rem;
+    text-align: center; min-width: 140px;
+    backdrop-filter: blur(8px);
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: #fff; line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .hero-stat-num span { color: var(--accent-light); }
+  .hero-stat-label { font-size: 0.68rem; color: var(--gray); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ─── WRAPPER ─── */
+  .wrapper { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+
+  /* ─── SECTION ─── */
+  .section { padding: 5rem 0; }
+  .section-alt { background: var(--section-bg); padding: 5rem 0; }
+  .section-alt-inner { padding: 5rem 4rem; }
+  .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+  .section-pill {
+    background: var(--accent); color: #fff;
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.85rem; border-radius: 100px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 700; color: var(--navy); line-height: 1.2;
+  }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ─── ABOUT GRID ─── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .about-main-card {
+    background: var(--card-bg); border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    grid-column: 1 / 2;
+  }
+  .about-card-label {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+  }
+  .about-card-text { font-size: 0.87rem; line-height: 1.9; color: var(--light-text); }
+  .about-card-text + .about-card-text { margin-top: 1rem; }
+  .about-info-card {
+    background: var(--navy); border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(13,27,42,0.25);
+    grid-column: 2 / 3; grid-row: 1 / 3;
+    display: flex; flex-direction: column;
+  }
+  .about-info-title {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #93c5fd; margin-bottom: 1.5rem;
+  }
+  .info-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    gap: 1rem;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { font-size: 0.7rem; color: rgba(255,255,255,0.4); font-weight: 500; flex-shrink: 0; }
+  .info-val { font-size: 0.75rem; color: #e2e8f0; font-weight: 500; text-align: right; }
+  .info-val a { color: #93c5fd; text-decoration: none; }
+  .info-val a:hover { text-decoration: underline; }
+  .about-summary-card {
+    background: linear-gradient(135deg, var(--accent) 0%, #1d4ed8 100%);
+    border-radius: 16px; padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+  }
+  .about-summary-card .about-card-label { color: rgba(255,255,255,0.7); }
+  .about-summary-card .about-card-text { color: rgba(255,255,255,0.88); }
+
+  /* ─── SKILLS GRID ─── */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .skill-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.8rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    height: 3px; width: 0; background: var(--accent);
+    transition: width 0.35s ease; border-radius: 0 0 3px 3px;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-color: #c7d2fe; }
+  .skill-card:hover::before { width: 100%; }
+  .skill-card-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: #eff6ff; border: 1px solid #dbeafe;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; margin-bottom: 1rem;
+  }
+  .skill-card-name { font-size: 0.92rem; font-weight: 700; color: var(--navy); margin-bottom: 0.8rem; }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip {
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.04em;
+    padding: 0.28rem 0.7rem; border-radius: 6px;
+    background: #f1f5f9; color: var(--light-text); border: 1px solid var(--border);
+  }
+  .chip.blue { background: #eff6ff; color: var(--accent); border-color: #bfdbfe; }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .project-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    transition: all 0.25s; display: flex; flex-direction: column;
+  }
+  .project-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+  .project-card-header {
+    padding: 1.8rem 1.8rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .project-card-header.ui { background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%); }
+  .project-card-header.fintech { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); }
+  .project-card-header.tech { background: linear-gradient(135deg, #faf5ff 0%, #ede9fe 100%); }
+  .project-num-badge {
+    display: inline-block; font-size: 0.6rem; font-weight: 800;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.25rem 0.7rem; border-radius: 100px; margin-bottom: 0.9rem;
+  }
+  .ui .project-num-badge { background: #dbeafe; color: var(--accent); }
+  .fintech .project-num-badge { background: #bbf7d0; color: #15803d; }
+  .tech .project-num-badge { background: #e9d5ff; color: #7c3aed; }
+  .project-card-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; line-height: 1.3; }
+  .project-card-type { font-size: 0.68rem; color: var(--gray2); font-weight: 500; }
+  .project-card-body { padding: 1.5rem 1.8rem; flex: 1; display: flex; flex-direction: column; }
+  .project-card-desc { font-size: 0.8rem; line-height: 1.75; color: var(--light-text); margin-bottom: 1.2rem; }
+  .project-bullets { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.4rem; }
+  .project-bullet {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.75rem; color: var(--light-text); line-height: 1.6;
+  }
+  .bullet-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0; margin-top: 0.45rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+  .ptag {
+    font-size: 0.6rem; font-weight: 600; letter-spacing: 0.05em;
+    padding: 0.22rem 0.6rem; border-radius: 5px;
+    background: #f1f5f9; color: var(--light-text); border: 1px solid var(--border);
+  }
+
+  /* ─── CERTIFICATIONS ─── */
+  .certs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .cert-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    transition: all 0.25s;
+  }
+  .cert-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.1); }
+  .cert-card-top {
+    background: var(--navy); padding: 2rem 2.2rem;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  }
+  .cert-badge-num {
+    font-size: 0.58rem; font-weight: 800; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #93c5fd;
+    background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.3);
+    padding: 0.25rem 0.7rem; border-radius: 100px;
+    display: inline-block; margin-bottom: 0.8rem;
+  }
+  .cert-card-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
+  .cert-card-sub { font-size: 0.7rem; color: rgba(255,255,255,0.45); font-weight: 500; }
+  .cert-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .cert-card-body { padding: 1.8rem 2.2rem; }
+  .cert-points { display: flex; flex-direction: column; gap: 0.6rem; }
+  .cert-point {
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    font-size: 0.78rem; color: var(--light-text); line-height: 1.65;
+  }
+  .cert-check {
+    width: 18px; height: 18px; border-radius: 4px;
+    background: #eff6ff; border: 1px solid #bfdbfe;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem; color: var(--accent); flex-shrink: 0; margin-top: 0.1rem;
+  }
+
+  /* ─── EXPERIENCE & EDU ─── */
+  .exp-edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .exp-col-title {
+    font-size: 0.65rem; font-weight: 800; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .exp-col-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .exp-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.8rem 2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05); margin-bottom: 1.2rem;
+    position: relative; transition: all 0.2s;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 1.5rem; bottom: 1.5rem;
+    width: 3px; background: var(--accent); border-radius: 0 3px 3px 0;
+  }
+  .exp-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.09); transform: translateX(3px); }
+  .exp-role { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+  .exp-org {
+    font-size: 0.72rem; font-weight: 600; color: var(--accent);
+    letter-spacing: 0.04em; margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .exp-period {
+    font-size: 0.65rem; color: var(--gray2);
+    background: var(--section-bg); border: 1px solid var(--border);
+    padding: 0.15rem 0.55rem; border-radius: 100px;
+  }
+  .exp-desc { font-size: 0.8rem; color: var(--light-text); line-height: 1.75; margin-bottom: 1rem; }
+  .exp-bullets { display: flex; flex-direction: column; gap: 0.45rem; }
+  .exp-bullet {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.76rem; color: var(--light-text); line-height: 1.65;
+  }
+  .exp-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 0.5rem; }
+
+  /* ─── CONTACT ─── */
+  .contact-section { background: var(--navy); padding: 5rem 0; }
+  .contact-inner { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+  .contact-top { text-align: center; margin-bottom: 3rem; }
+  .contact-eyebrow {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #93c5fd; margin-bottom: 1rem;
+  }
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: #fff;
+    margin-bottom: 0.8rem; line-height: 1.2;
+  }
+  .contact-title em { font-style: italic; color: #93c5fd; }
+  .contact-sub { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.8; }
+  .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 2.5rem; }
+  .contact-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 1.8rem;
+    text-align: center; transition: all 0.25s;
+  }
+  .contact-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); }
+  .contact-card-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin: 0 auto 1rem;
+  }
+  .contact-card-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #93c5fd; margin-bottom: 0.5rem; }
+  .contact-card-val { font-size: 0.82rem; color: rgba(255,255,255,0.8); }
+  .contact-card-val a { color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.2s; }
+  .contact-card-val a:hover { color: #93c5fd; }
+  .contact-cta-row { display: flex; justify-content: center; gap: 1rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060e18; padding: 1.8rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer span { font-size: 0.68rem; color: rgba(255,255,255,0.3); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 5rem; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-stats-panel { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
+    .wrapper { padding: 0 1.5rem; }
+    .section { padding: 3.5rem 0; }
+    .section-alt-inner { padding: 3.5rem 1.5rem; }
+    .about-grid, .exp-edu-grid, .certs-grid, .contact-cards { grid-template-columns: 1fr; }
+    .about-info-card { grid-column: 1; grid-row: auto; }
+    .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+    .contact-inner { padding: 0 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-avatar">AW</div>
+    <div>
+      <div class="nav-name">Abdul Wadood</div>
+      <div class="nav-role">UI / UX Designer</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Available for Opportunities</div>
+      <h1 class="hero-title">Abdul <span>Wadood</span> S</h1>
+      <p class="hero-subtitle">UI / UX Designer · Figma Specialist · IT Graduate</p>
+      <p class="hero-desc">Motivated and detail-oriented Information Technology graduate with a passion for creating user-centered digital experiences. Skilled in wireframing, prototyping, and transforming complex problems into intuitive, beautiful interfaces.</p>
+      <div class="hero-contacts">
+        <div class="hero-contact">
+          <div class="contact-icon">📞</div>
+          <a href="tel:+919361877027">+91 9361877027</a>
+        </div>
+        <div class="hero-contact">
+          <div class="contact-icon">✉️</div>
+          <a href="mailto:abdwadood12345@gmail.com">abdwadood12345@gmail.com</a>
+        </div>
+        <div class="hero-contact">
+          <div class="contact-icon">🔗</div>
+          <a href="https://www.linkedin.com/in/abdul-wadood-s-7a6840393" target="_blank">LinkedIn Profile</a>
+        </div>
+        <div class="hero-contact">
+          <div class="contact-icon">📍</div>
+          Tuticorin, Tamil Nadu
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-blue">View My Work →</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats-panel">
+      <div class="hero-stat-card">
+        <div class="hero-stat-num">3<span>+</span></div>
+        <div class="hero-stat-label">Years of Study</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Projects Built</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hero-stat-num">2</div>
+        <div class="hero-stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <div class="section-pill">01</div>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-main-card reveal">
+        <div class="about-card-label">Professional Summary</div>
+        <p class="about-card-text">I'm <strong>Abdul Wadood S</strong>, a motivated and detail-oriented UI/UX Designer and Information Technology graduate from Manonmanian Sundaranar University (2021–2024). My design philosophy centers around <strong>empathy</strong> — understanding users deeply before a single pixel is placed.</p>
+        <p class="about-card-text" style="margin-top:1rem;">I combine aesthetic sensibility with technical understanding, bridging the gap between beautiful interfaces and functional products. From low-fidelity wireframes to polished interactive prototypes, I craft every stage of the design process with care. I also hold a technical foundation in Python, C, and C++.</p>
+      </div>
+
+      <div class="about-summary-card reveal">
+        <div class="about-card-label">What I'm Looking For</div>
+        <p class="about-card-text">Seeking a challenging role in a reputable organization where I can enhance my skills, expand my knowledge, and contribute to organizational success through innovative thinking, collaboration, and continuous improvement.</p>
+      </div>
+
+      <div class="about-info-card reveal">
+        <div class="about-info-title">Personal Information</div>
+        <div class="info-row"><span class="info-key">Full Name</span><span class="info-val">Abdul Wadood S</span></div>
+        <div class="info-row"><span class="info-key">Role</span><span class="info-val">UI / UX Designer</span></div>
+        <div class="info-row"><span class="info-key">Location</span><span class="info-val">Tuticorin, Tamil Nadu</span></div>
+        <div class="info-row"><span class="info-key">Degree</span><span class="info-val">B.Sc. Information Technology</span></div>
+        <div class="info-row"><span class="info-key">University</span><span class="info-val">Manonmanian Sundaranar</span></div>
+        <div class="info-row"><span class="info-key">Study Period</span><span class="info-val">2021 – 2024</span></div>
+        <div class="info-row"><span class="info-key">Primary Tool</span><span class="info-val">Figma</span></div>
+        <div class="info-row"><span class="info-key">Phone</span><span class="info-val"><a href="tel:+919361877027">+91 9361877027</a></span></div>
+        <div class="info-row"><span class="info-key">Email</span><span class="info-val"><a href="mailto:abdwadood12345@gmail.com">abdwadood12345@gmail.com</a></span></div>
+        <div class="info-row"><span class="info-key">LinkedIn</span><span class="info-val"><a href="https://www.linkedin.com/in/abdul-wadood-s-7a6840393" target="_blank">View Profile →</a></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section-alt" id="skills">
+  <div class="section-alt-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-pill">02</div>
+      <h2 class="section-title">Skills & Expertise</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🎨</div>
+        <div class="skill-card-name">UI / UX Design</div>
+        <div class="skill-chips">
+          <span class="chip blue">UI / UX</span>
+          <span class="chip blue">Figma</span>
+          <span class="chip">Responsive Mobile Designs</span>
+          <span class="chip">Mobile-First</span>
+          <span class="chip">Visual Consistency</span>
+          <span class="chip">Clean Layout</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">📐</div>
+        <div class="skill-card-name">Wireframing & Prototyping</div>
+        <div class="skill-chips">
+          <span class="chip blue">Wireframing</span>
+          <span class="chip blue">Prototyping</span>
+          <span class="chip">Low-Fidelity Wireframes</span>
+          <span class="chip">High-Fidelity UI Screens</span>
+          <span class="chip">Interactive Prototypes</span>
+          <span class="chip">Plan User Flows</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🔍</div>
+        <div class="skill-card-name">User Research & Testing</div>
+        <div class="skill-chips">
+          <span class="chip blue">User Research</span>
+          <span class="chip blue">Usability Testing</span>
+          <span class="chip blue">Empathy Mapping</span>
+          <span class="chip">Accessibility</span>
+          <span class="chip">Navigation Testing</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">💻</div>
+        <div class="skill-card-name">Programming</div>
+        <div class="skill-chips">
+          <span class="chip blue">Python (Basics)</span>
+          <span class="chip">C (Basics)</span>
+          <span class="chip">C++ (Basics)</span>
+          <span class="chip">Debugging C & C++</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">📊</div>
+        <div class="skill-card-name">Productivity Tools</div>
+        <div class="skill-chips">
+          <span class="chip blue">MS Office</span>
+          <span class="chip blue">MS Excel</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">⚙️</div>
+        <div class="skill-card-name">Systems & Development</div>
+        <div class="skill-chips">
+          <span class="chip">Facial Recognition</span>
+          <span class="chip">Biometric Systems</span>
+          <span class="chip">Web-Based Applications</span>
+          <span class="chip">Database Integration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <div class="section-pill">03</div>
+      <h2 class="section-title">Project Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="project-card reveal">
+        <div class="project-card-header ui">
+          <div class="project-num-badge">01 · UI/UX · Certification</div>
+          <div class="project-card-title">Tourist Guidance Mobile App</div>
+          <div class="project-card-type">UI/UX Design · Figma · Certification Project</div>
+        </div>
+        <div class="project-card-body">
+          <p class="project-card-desc">Designed a user-friendly tourist guidance mobile application using Figma. The app helps users explore destinations, view attractions, get route guidance, and access nearby hotels and restaurants.</p>
+          <div class="project-bullets">
+            <div class="project-bullet"><div class="bullet-dot"></div>Created low-fidelity wireframes and high-fidelity UI screens</div>
+            <div class="project-bullet"><div class="bullet-dot"></div>Built interactive prototypes and conducted usability testing</div>
+            <div class="project-bullet"><div class="bullet-dot"></div>Focused on clean layout, visual consistency, and mobile-first principles</div>
+          </div>
+          <div class="project-tags">
+            <span class="ptag">Figma</span><span class="ptag">UI/UX</span>
+            <span class="ptag">Wireframing</span><span class="ptag">Prototyping</span>
+            <span class="ptag">Usability Testing</span><span class="ptag">Mobile First</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card reveal">
+        <div class="project-card-header fintech">
+          <div class="project-num-badge">02 · UI/UX · Internship</div>
+          <div class="project-card-title">Mobile Banking Application</div>
+          <div class="project-card-type">UI/UX Design · Figma · Internship Project</div>
+        </div>
+        <div class="project-card-body">
+          <p class="project-card-desc">Designed a modern mobile banking application during a UI/UX internship. Features include login, account dashboard, fund transfer, bill payments, transaction history, and profile management.</p>
+          <div class="project-bullets">
+            <div class="project-bullet"><div class="bullet-dot"></div>Developed wireframes, high-fidelity UI screens & interactive prototypes</div>
+            <div class="project-bullet"><div class="bullet-dot"></div>Followed usability, accessibility & mobile-first design principles</div>
+            <div class="project-bullet"><div class="bullet-dot"></div>Covered all key FinTech user journeys end-to-end</div>
+          </div>
+          <div class="project-tags">
+            <span class="ptag">Figma</span><span class="ptag">FinTech</span>
+            <span class="ptag">Wireframing</span><span class="ptag">Prototyping</span>
+            <span class="ptag">Accessibility</span><span class="ptag">Internship</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card reveal">
+        <div class="project-card-header tech">
+          <div class="project-num-badge">03 · Tech · Final Year</div>
+          <div class="project-card-title">Face Recognition Attendance System</div>
+          <div class="project-card-type">Technical Development · Python · Final Year Project</div>
+        </div>
+        <div class="project-card-body">
+          <p class="project-card-desc">Developed a web-based attendance system utilizing real-time facial recognition technology with biometric matching against a securely stored database.</p>
+          <div class="project-bullets">
+            <div class="project-bullet"><div class="bullet-dot"></div>Integrated biometric matching with a securely stored database</div>
+            <div class="project-bullet"><div class="bullet-dot"></div>Enhanced accuracy and reduced manual errors in tracking</div>
+            <div class="project-bullet"><div class="bullet-dot"></div>Auto-stored attendance records with date & time for reporting</div>
+          </div>
+          <div class="project-tags">
+            <span class="ptag">Python</span><span class="ptag">Face Recognition</span>
+            <span class="ptag">Biometrics</span><span class="ptag">Web App</span>
+            <span class="ptag">Database</span><span class="ptag">Final Year</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="section-alt" id="certifications">
+  <div class="section-alt-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-pill">04</div>
+      <h2 class="section-title">Certifications</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-card-top">
+          <div>
+            <div class="cert-badge-num">Certification 01</div>
+            <div class="cert-card-name">UI / UX Designing</div>
+            <div class="cert-card-sub">Professional Certification Course</div>
+          </div>
+          <div class="cert-icon">🎓</div>
+        </div>
+        <div class="cert-card-body">
+          <div class="cert-points">
+            <div class="cert-point"><div class="cert-check">✓</div>Designed a tourist guidance mobile app in Figma as capstone project</div>
+            <div class="cert-point"><div class="cert-check">✓</div>Features: explore destinations, view attractions, route guidance, nearby hotels & restaurants</div>
+            <div class="cert-point"><div class="cert-check">✓</div>Created low-fidelity wireframes, high-fidelity UI screens, and interactive prototypes</div>
+            <div class="cert-point"><div class="cert-check">✓</div>Conducted basic usability testing to improve navigation and UX</div>
+            <div class="cert-point"><div class="cert-check">✓</div>Focused on clean layout, visual consistency, and mobile-first design principles</div>
+          </div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-card-top">
+          <div>
+            <div class="cert-badge-num">Certification 02</div>
+            <div class="cert-card-name">UI / UX Designing</div>
+            <div class="cert-card-sub">Internship Program</div>
+          </div>
+          <div class="cert-icon">💼</div>
+        </div>
+        <div class="cert-card-body">
+          <div class="cert-points">
+            <div class="cert-point"><div class="cert-check">✓</div>Designed a complete mobile banking application in Figma during internship</div>
+            <div class="cert-point"><div class="cert-check">✓</div>Features: user login, account dashboard, fund transfer, bill payments, transaction history, profile management</div>
+            <div class="cert-point"><div class="cert-check">✓</div>Developed wireframes, high-fidelity UI screens, and interactive prototypes</div>
+            <div class="cert-point"><div class="cert-check">✓</div>Applied usability, accessibility, and mobile-first design principles</div>
+            <div class="cert-point"><div class="cert-check">✓</div>Gained real-world experience on a complex multi-feature FinTech product</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE & EDUCATION -->
+<div class="section" id="experience">
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <div class="section-pill">05</div>
+      <h2 class="section-title">Experience & Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-edu-grid">
+      <!-- Experience -->
+      <div>
+        <div class="exp-col-title reveal">Work Experience</div>
+        <div class="exp-card reveal">
+          <div class="exp-role">UI / UX Design Intern</div>
+          <div class="exp-org">
+            Internship Program — UI / UX Designing
+            <span class="exp-period">Internship</span>
+          </div>
+          <p class="exp-desc">Worked as a UI/UX Design Intern, designing a complete mobile banking application from the ground up in Figma. Gained hands-on experience in real-world product design and the full design lifecycle.</p>
+          <div class="exp-bullets">
+            <div class="exp-bullet"><div class="exp-dot"></div>Designed all key screens: login, dashboard, fund transfer, bill payments, transaction history, profile management</div>
+            <div class="exp-bullet"><div class="exp-dot"></div>Developed wireframes, high-fidelity UI screens, and interactive prototypes</div>
+            <div class="exp-bullet"><div class="exp-dot"></div>Followed usability, accessibility, and mobile-first design principles throughout</div>
+            <div class="exp-bullet"><div class="exp-dot"></div>Gained hands-on experience in FinTech application design for real-world users</div>
+          </div>
+        </div>
+      </div>
+      <!-- Education -->
+      <div>
+        <div class="exp-col-title reveal">Education</div>
+        <div class="exp-card reveal">
+          <div class="exp-role">B.Sc. Information Technology</div>
+          <div class="exp-org">
+            Manonmanian Sundaranar University
+            <span class="exp-period">2021 – 2024</span>
+          </div>
+          <p class="exp-desc">Three-year undergraduate program in Information Technology covering software development, database systems, networking, and programming fundamentals.</p>
+          <div class="exp-bullets">
+            <div class="exp-bullet"><div class="exp-dot"></div>Studied software development, database systems, and networking</div>
+            <div class="exp-bullet"><div class="exp-dot"></div>Developed programming skills in Python, C, and C++</div>
+            <div class="exp-bullet"><div class="exp-dot"></div>Final year project: Real-Time Face Recognition Attendance System</div>
+            <div class="exp-bullet"><div class="exp-dot"></div>Pursued UI/UX design alongside degree via certifications and internship</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-top reveal">
+      <div class="contact-eyebrow">Let's Work Together</div>
+      <h2 class="contact-title">Ready to build something <em>great?</em></h2>
+      <p class="contact-sub">I'm currently open to new opportunities, collaborations, and challenges.<br>Seeking a role where I can grow, contribute, and make an impact.</p>
+    </div>
+    <div class="contact-cards reveal">
+      <div class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div class="contact-card-label">Phone</div>
+        <div class="contact-card-val"><a href="tel:+919361877027">+91 9361877027</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-val"><a href="mailto:abdwadood12345@gmail.com">abdwadood12345@gmail.com</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">🔗</div>
+        <div class="contact-card-label">LinkedIn</div>
+        <div class="contact-card-val"><a href="https://www.linkedin.com/in/abdul-wadood-s-7a6840393" target="_blank">abdul-wadood-s-7a6840393</a></div>
+      </div>
+    </div>
+    <div class="contact-cta-row reveal">
+      <a href="mailto:abdwadood12345@gmail.com" class="btn-blue">Send a Message →</a>
+      <a href="https://www.linkedin.com/in/abdul-wadood-s-7a6840393" target="_blank" class="btn-ghost">View LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2024 Abdul Wadood S — UI/UX Designer · Tuticorin, Tamil Nadu</span>
+  <span>Built with HTML · CSS · JS</span>
+</footer>
+
+<script>
+  // Sticky nav shadow
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 10
+      ? '0 4px 24px rgba(0,0,0,0.35)'
+      : '0 2px 20px rgba(0,0,0,0.25)';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (i % 4) * 0.1 + 's';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
